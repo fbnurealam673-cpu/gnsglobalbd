@@ -7,6 +7,7 @@ export const metadata = { title: 'Student Visa' };
 
 export default async function Visa() {
   const { visa: v } = await getContent();
+  const hasAdminFaqs = Array.isArray(v.faqs) && v.faqs.some((item) => item?.q || item?.a);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
@@ -26,9 +27,26 @@ export default async function Visa() {
         {v.requirements.map((r, i) => <li key={i}>{r}</li>)}
       </ul>
 
-      <div className="mt-12">
-        <StudentFaq />
-      </div>
+      {hasAdminFaqs ? (
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+          <div className="space-y-3">
+            {v.faqs.map((item, i) => (
+              <details key={i} className="border rounded-xl p-4">
+                <summary className="font-semibold cursor-pointer list-none flex justify-between items-center">
+                  <span>{item.q}</span>
+                  <span>+</span>
+                </summary>
+                <p className="mt-2 text-sm whitespace-pre-line opacity-90">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-12">
+          <StudentFaq />
+        </div>
+      )}
 
       <Link
         href="/contact"

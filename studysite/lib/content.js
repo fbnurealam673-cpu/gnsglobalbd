@@ -1,4 +1,5 @@
 import { q } from './db';
+
 export const defaults = {
   finder: {
     title: 'Find your visa', sub: 'Choose your destination and visa category to see timing and documents.',
@@ -34,32 +35,38 @@ export const defaults = {
     stories: [{ name: 'Rahat Islam', uni: 'UTM, Malaysia', text: 'Thanks to this consultancy, I got my Malaysia Student Visa. Now I am studying at UTM.', image: '' }, { name: 'Ayesha Akter', uni: "Taylor's University", text: 'Excellent support and guidance. Highly recommended!', image: '' }, { name: 'Imran Hossain', uni: 'MMU, Malaysia', text: 'The process was very smooth. Thank you for your great service.', image: '' }],
     ctaTitle: 'Start Your Malaysia Study Journey Today!', ctaText: 'Get expert guidance and apply now for a brighter future.', ctaBtn: 'Contact Us Now',
   },
-  visa: { title: 'Malaysia Student Visa', intro: 'Everything you need to know about studying in Malaysia.', heroImage: '', sections: [{ heading: 'Who can apply?', text: 'Any international student with an offer letter from a Malaysian university.' }, { heading: 'How long does it take?', text: 'Usually 4–8 weeks after the offer letter.' }], requirements: ['Valid passport', 'Offer letter', 'Academic certificates', 'Bank statement', 'Passport size photos'] },
+  visa: {
+    title: 'Malaysia Student Visa',
+    intro: 'Everything you need to know about studying in Malaysia.',
+    heroImage: '',
+    sections: [
+      { heading: 'Who can apply?', text: 'Any international student with an offer letter from a Malaysian university.' },
+      { heading: 'How long does it take?', text: 'Usually 4–8 weeks after the offer letter.' }
+    ],
+    requirements: ['Valid passport', 'Offer letter', 'Academic certificates', 'Bank statement', 'Passport size photos'],
+    faqs: [
+      { q: 'Who can apply for a Malaysia Student Visa?', a: 'Any international student who has received an offer letter from an approved Malaysian university or college.' },
+      { q: 'How long does the visa process usually take?', a: 'Typically 4 to 8 weeks after receiving the offer letter and submitting complete documents.' },
+      { q: 'Can I track my application status?', a: 'Yes, you can track your application progress anytime using our tracking page or by contacting your counsellor.' }
+    ]
+  },
   contact: { showMap: true, mapAddress: '', mapEmbed: '', mapTitle: 'Find us on the map', title: 'Contact Us', intro: 'Tell us about your plan and we will get back to you soon.', successMsg: 'Thank you! We will contact you soon.' },
 };
+
 const merge = (d, s) => {
   if (Array.isArray(d)) return Array.isArray(s) ? s : d;
   if (d && typeof d === 'object') { const o = {}; for (const k of Object.keys(d)) o[k] = merge(d[k], s?.[k]); return o; }
   return s === undefined || s === null ? d : s;
 };
+
 export async function getContent() {
   let c; try { const r = await q("SELECT v FROM settings WHERE k='content'"); c = merge(defaults, r[0] ? JSON.parse(r[0].v) : {}); } catch { c = merge(defaults, {}); }
   return withNav(c);
 }
+
 // The header has exactly four pages and no dropdowns. Only the labels are editable.
 export const withNav = (c) => ({ ...c, nav: [
   { label: c.site.navHome || 'Home', href: '/' }, { label: c.site.navBlog || 'Blog', href: '/blog' },
   { label: c.site.navVisa || 'Student Visa', href: '/student-visa' }, { label: c.site.navContact || 'Contact', href: '/contact' }] });
+
 export const img = (u) => u || '';
-
-
-visa: { title: 'Malaysia Student Visa', intro: 'Everything you need to know about studying in Malaysia.', heroImage: '', sections: [{ heading: 'Who can apply?', text: 'Any international student with an offer letter from a Malaysian university.' }, { heading: 'How long does it take?', text: 'Usually 4–8 weeks after the offer letter.' }], requirements: ['Valid passport', 'Offer letter', 'Academic certificates', 'Bank statement', 'Passport size photos'], faqs: [{ q: 'Who can apply for a Malaysia Student Visa?', a: 'Any international student who has received an offer letter from an approved Malaysian university or college.' }, { q: 'How long does the visa process usually take?', a: 'Typically 4 to 8 weeks after receiving the offer letter and submitting complete documents.' }, { q: 'Can I track my application status?', a: 'Yes, you can track your application progress anytime using our tracking page or by contacting your counsellor.' }] },
-
-
-
-
-
-
-
-
-

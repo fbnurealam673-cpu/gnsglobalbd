@@ -22,16 +22,9 @@ export const PAGES = {
   visa: { label: 'Visa page', icon: '🛂', url: '/student-visa', path: 'visa', sections: [
     { title: 'Page heading', fields: [T('title', 'Page title'), A('intro', 'Introduction'), I('heroImage', 'Banner image')] },
     { title: 'Content sections', fields: [{ k: 'sections', label: 'Sections', type: 'list', name: 'heading', of: [T('heading', 'Heading'), A('text', 'Text')] }] },
-    { title: 'Requirements checklist', fields: [{ k: 'requirements', label: 'Requirements', type: 'strings' }] }] },
+    { title: 'Requirements checklist', fields: [{ k: 'requirements', label: 'Requirements', type: 'strings' }] },
+    { title: 'FAQ', fields: [{ k: 'faqs', label: 'FAQs', type: 'list', name: 'q', of: [T('q', 'Question'), A('a', 'Answer')] }] }] },
   contact: { label: 'Contact page', icon: '✉️', url: '/contact', path: 'contact', sections: [
     { title: 'Page text', fields: [T('title', 'Page title'), A('intro', 'Introduction'), T('successMsg', 'Message shown after sending')] },
     { title: 'Map location', fields: [{ k: 'showMap', label: 'Show map on the Contact page', type: 'check' }, T('mapTitle', 'Map heading'), A('mapAddress', 'Location / address for the map', 'Type the full address or place name, e.g. "Dhanmondi 27, Dhaka". The map updates automatically. Empty = uses the address from Settings.'), A('mapEmbed', 'Or paste a Google Maps embed code (optional)', 'In Google Maps: Share → Embed a map → Copy HTML, then paste it here. This overrides the address above.')] }], note: 'Phone, email and address are in Settings.' },
 };
-
-
-
-visa: { label: 'Visa page', icon: '🛂', url: '/student-visa', path: 'visa', sections: [
-    { title: 'Page heading', fields: [T('title', 'Page title'), A('intro', 'Introduction'), I('heroImage', 'Banner image')] },
-    { title: 'Content sections', fields: [{ k: 'sections', label: 'Sections', type: 'list', name: 'heading', of: [T('heading', 'Heading'), A('text', 'Text')] }] },
-    { title: 'Requirements checklist', fields: [{ k: 'requirements', label: 'Requirements', type: 'strings' }] },
-    { title: 'FAQ', fields: [{ k: 'faqs', label: 'FAQs', type: 'list', name: 'q', of: [T('q', 'Question'), A('a', 'Answer')] }] }] },

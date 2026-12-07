@@ -1,4 +1,4 @@
-/* const mysql = require('mysql2/promise'); const bcrypt = require('bcryptjs');
+const mysql = require('mysql2/promise'); const bcrypt = require('bcryptjs');
 (async () => {
   const db = await mysql.createConnection({ host: process.env.DB_HOST, user: process.env.DB_USER, password: process.env.DB_PASS, database: process.env.DB_NAME });
   await db.query(`CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(60) UNIQUE NOT NULL, pass_hash VARCHAR(100) NOT NULL, must_change TINYINT DEFAULT 1)`);
@@ -24,114 +24,7 @@
   }
   console.log('Database ready'); await db.end();
 })();
-*/
 
 
 
-CREATE DATABASE IF NOT EXISTS gnsglobalbd;
-USE gnsglobalbd;
 
-CREATE TABLE IF NOT EXISTS users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(60) UNIQUE NOT NULL,
-  pass_hash VARCHAR(100) NOT NULL,
-  must_change TINYINT DEFAULT 1
-);
-
-CREATE TABLE IF NOT EXISTS settings (
-  k VARCHAR(60) PRIMARY KEY,
-  v LONGTEXT
-);
-
-CREATE TABLE IF NOT EXISTS posts (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(255),
-  slug VARCHAR(255) UNIQUE,
-  excerpt TEXT,
-  image VARCHAR(255),
-  body LONGTEXT,
-  category VARCHAR(80) DEFAULT 'Visa Related',
-  status ENUM('draft','published') DEFAULT 'draft',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS messages (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(120),
-  email VARCHAR(160),
-  phone VARCHAR(40),
-  message TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS login_attempts (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  ip VARCHAR(60),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  INDEX(ip)
-);
-
-CREATE TABLE IF NOT EXISTS students (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(120),
-  email VARCHAR(160) UNIQUE NOT NULL,
-  phone VARCHAR(40),
-  pass_hash VARCHAR(100) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS applications (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  student_id INT NOT NULL,
-  tracking_id VARCHAR(20) UNIQUE,
-  country VARCHAR(80),
-  visa_type VARCHAR(80),
-  university VARCHAR(160),
-  course VARCHAR(160),
-  intake VARCHAR(40),
-  passport_no VARCHAR(40),
-  dob VARCHAR(20),
-  notes TEXT,
-  status VARCHAR(40) DEFAULT 'Submitted',
-  admin_note VARCHAR(500),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  INDEX(student_id)
-);
-
-CREATE TABLE IF NOT EXISTS media (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(200),
-  mime VARCHAR(60),
-  size INT,
-  data LONGBLOB,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-INSERT IGNORE INTO users (username, pass_hash, must_change)
-VALUES ('admin', '$2a$12$8K1p/a0dL1LXMIgoEDFrwOfMQ162h2.kG/E4I0Z0gC.jY2S9x2m7e', 1);
-
-INSERT IGNORE INTO posts (title, slug, excerpt, body, category, status) VALUES
-(
-  'Malaysia Student Visa Requirements',
-  'malaysia-student-visa-requirements',
-  'Documents you need before you apply.',
-  '<h2>Documents</h2><ul><li>Valid passport</li><li>Offer letter</li><li>Academic certificates</li><li>Bank statement</li></ul>',
-  'Visa Related',
-  'published'
-),
-(
-  'Top Universities in Malaysia',
-  'top-universities-in-malaysia',
-  'A quick look at popular choices for international students.',
-  '<p>Universiti Malaya, UTM, Taylor\'s University, UUM, MMU and INTEC are popular with students from Bangladesh.</p>',
-  'Universities',
-  'published'
-),
-(
-  'Cost of Living in Malaysia',
-  'cost-of-living-in-malaysia',
-  'Monthly budget guide for students.',
-  '<p>Living costs in Malaysia are affordable compared to many study destinations.</p>',
-  'Student Life',
-  'published'
-);

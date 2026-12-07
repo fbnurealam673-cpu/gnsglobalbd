@@ -1,3 +1,4 @@
+import StudentFaq from '@/components/StudentFaq';
 import { redirect } from 'next/navigation';
 import { studentSession } from '@/lib/auth'; import { q } from '@/lib/db'; import { getContent } from '@/lib/content';
 import { ApplyForm, LogoutButton } from '@/components/StudentTools';

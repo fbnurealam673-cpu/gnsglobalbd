@@ -51,3 +51,15 @@ export const withNav = (c) => ({ ...c, nav: [
   { label: c.site.navHome || 'Home', href: '/' }, { label: c.site.navBlog || 'Blog', href: '/blog' },
   { label: c.site.navVisa || 'Student Visa', href: '/student-visa' }, { label: c.site.navContact || 'Contact', href: '/contact' }] });
 export const img = (u) => u || '';
+
+
+visa: { title: 'Malaysia Student Visa', intro: 'Everything you need to know about studying in Malaysia.', heroImage: '', sections: [{ heading: 'Who can apply?', text: 'Any international student with an offer letter from a Malaysian university.' }, { heading: 'How long does it take?', text: 'Usually 4–8 weeks after the offer letter.' }], requirements: ['Valid passport', 'Offer letter', 'Academic certificates', 'Bank statement', 'Passport size photos'], faqs: [{ q: 'Who can apply for a Malaysia Student Visa?', a: 'Any international student who has received an offer letter from an approved Malaysian university or college.' }, { q: 'How long does the visa process usually take?', a: 'Typically 4 to 8 weeks after receiving the offer letter and submitting complete documents.' }, { q: 'Can I track my application status?', a: 'Yes, you can track your application progress anytime using our tracking page or by contacting your counsellor.' }] },
+
+
+
+
+
+
+
+
+
